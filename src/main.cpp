@@ -48,9 +48,13 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
-
+ // chassis.reset_pid_targets(); // Resets PID targets to 0
+ // chassis.reset_gyro(); // Reset gyro position to 0
+ // chassis.reset_drive_sensor(); // Reset drive sensors to 0
+ // chassis.set_drive_brake(MOTOR_BRAKE_HOLD); // Set motors to hold.  This helps autonomous consistency.
+  chassis.pid_turn_set(90_deg,80); 
+  chassis.pid_drive_set(12_in, 100, false); 
 }
-
 /**
  * Simplifies printing tracker values to the brain screen
  */
@@ -173,14 +177,19 @@ void opcontrol() {
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
 			intake.out(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-			cascade.allDown(70);
+      cascade.allUp(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
-			cascade.allUp(127);
-		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)){
-			
+			cascade.cascadeDown(127);
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)){
+			cascade.clawUp(127);
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
+			cascade.clawDown(127);
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
+			cascade.cascadeUp(127);
 		} else {
 			intake.in(0);
-      cascade.allUp(0);
+      cascade.cascadeUp(0);
+      cascade.clawUp(0);
 		}
 
 

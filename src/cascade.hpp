@@ -10,7 +10,7 @@ class Cascade{
     public:
     //initialize motor
     Motor CascadeMtr = Motor(cascadeMtr);
-    Motor ClawturnMtr = Motor(clawIn);
+    Motor ClawturnMtr = Motor(clawTurn);
     Cascade(){
     CascadeMtr.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     ClawturnMtr.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -23,11 +23,17 @@ class Cascade{
       ClawturnMtr.move(-1*voltage);
       CascadeMtr.move(-1*voltage);
     }
+    inline void cascadeUp(int voltage){
+      CascadeMtr.move(-voltage);
+    }
     inline void cascadeDown(int voltage){
       CascadeMtr.move(-1*voltage);
     }
     inline void clawDown(int voltage){
       ClawturnMtr.move(-1*voltage);
+    }
+    inline void clawUp(int voltage){
+      ClawturnMtr.move(voltage);
     }
 
 

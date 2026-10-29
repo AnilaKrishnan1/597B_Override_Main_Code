@@ -20,16 +20,16 @@ ez::Drive chassis(
     {rd1_p, rd2_p, rd3_p},  // Right Chassis Ports (negative port will reverse it!)
 
     inertial_p,      // IMU Port
-    2.75,  // Wheel Diameter 
+    3.25,  // Wheel Diameter 
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `horizontal_p` and `vertical_p` are smart ports (making these negative will reverse the sensor)
 //  - you should get positive values on the encoders going FORWARD and RIGHT
-// - `2.75` is the wheel diameter
+// - `2` is the wheel diameter
 // - `-5.75` and '-2.5' are the distance from the center of the wheel to the center of the robot
-ez::tracking_wheel horiz_tracker(horizontal_p, 2.75, -5.75);  // This tracking wheel is perpendicular to the drive wheels
-ez::tracking_wheel vert_tracker(vertical_p, 2.75, -2.5);   // This tracking wheel is parallel to the drive wheels
+//ez::tracking_wheel horiz_tracker(horizontal_p, 2, -5.75);  // This tracking wheel is perpendicular to the drive wheels
+ez::tracking_wheel vert_tracker(vertical_p, 2, -2.2);   // This tracking wheel is parallel to the drive wheels
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
