@@ -24,7 +24,7 @@ class Cascade{
       CascadeMtr.move(-1*voltage);
     }
     inline void cascadeUp(int voltage){
-      CascadeMtr.move(-voltage);
+      CascadeMtr.move(voltage);
     }
     inline void cascadeDown(int voltage){
       CascadeMtr.move(-1*voltage);
@@ -35,6 +35,4 @@ class Cascade{
     inline void clawUp(int voltage){
       ClawturnMtr.move(voltage);
     }
-
-
-};  
+}; 

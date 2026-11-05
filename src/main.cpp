@@ -9,10 +9,6 @@
 using namespace pros;
 Intake intake;
 Cascade cascade;
-/////
-// For installation, upgrading, documentations, and tutorials, check out our website!
-// https://ez-robotics.github.io/EZ-Template/
-/////
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
@@ -35,6 +31,95 @@ void disabled() {
 void competition_initialize() {
   // . . .
 }
+void rightAuton() {
+    //chassis.pid_drive_set(3_in, 70, false);
+  // Spins intake to intake preload
+   // c::delay(1000);
+   
+    chassis.pid_drive_set(12.5_in, 70, false); // Moves forward to alliance goal
+    intake.in(0);
+    c::delay(900);
+    chassis.pid_turn_set(90_deg,80); // Turns to alliance goal
+    c::delay(500);
+    intake.in(127); 
+    c::delay(900);
+    chassis.pid_drive_set(-2.5_in, 70, false); 
+    cascade.clawUp(127);
+    c::delay(500); 
+    cascade.clawDown(0);
+    c::delay(2000); // Moves claw down for set amount of time
+    cascade.clawDown(0);
+    intake.out(127); // Outtake pin
+    
+   /* c::delay(900);
+    chassis.pid_drive_set(-11_in, 70, false); 
+    c::delay(500);
+    chassis.pid_turn_set(90_deg,80); // Turns to toggle
+    chassis.pid_drive_set(10_in, 70, false); 
+    */
+    
+    /*
+    chassis.pid_drive_set(7_in, 70, false); 
+    c::delay(500);
+    chassis.pid_turn_set(180_deg,80);
+    c::delay(1500);
+    chassis.pid_drive_set(12_in, 500, false); // Rams into toggle
+    c::delay(2000);
+    chassis.pid_drive_set(-8_in, 70, false); 
+    c::delay(2000);
+    chassis.pid_drive_set(11_in, 127, false); // Rams into toggle again
+    ::delay(1500);
+    chassis.pid_drive_set(-3_in, 70, false); 
+    */
+}
+void skillsAuton() {
+  chassis.pid_drive_set(37_in, 70, false); 
+  /*
+    chassis.pid_drive_set(12.5_in, 70, false); // Moves forward to alliance goal
+    intake.in(0);
+    c::delay(900);
+    chassis.pid_turn_set(90_deg,80); // Turns to alliance goal
+    c::delay(500);
+    intake.in(127); 
+    c::delay(900);
+    chassis.pid_drive_set(-3_in, 70, false); 
+    cascade.clawUp(127);
+    c::delay(300); 
+    cascade.clawDown(0);
+    c::delay(2000); // Moves claw down for set amount of time
+    cascade.clawDown(0);
+    intake.out(127); // Outtake pin
+    c::delay(700); 
+    chassis.pid_drive_set(5_in, 70, false); 
+    c::delay(800); 
+    chassis.pid_turn_set(-90_deg,80);
+    c::delay(700); 
+    chassis.pid_drive_set(10_in, 70, false); 
+    */
+}
+void leftAuton() {
+    intake.in(127); // Spins intake to intake preload
+    cascade.clawUp(127); 
+    chassis.pid_drive_set(15_in, 70, false); // Moves forward to alliance goal
+    intake.in(0);
+    cascade.clawUp(0);
+    c::delay(500);
+    chassis.pid_turn_set(-90_deg,80); // Turns to alliance goal
+    cascade.clawDown(127);
+    c::delay(900); // Moves claw down for set amount of time
+    cascade.clawDown(0);
+    intake.out(127); // Outtake pin
+    c::delay(900);
+    chassis.pid_drive_set(-11_in, 70, false); 
+    c::delay(500);
+    chassis.pid_turn_set(-90_deg,80); // Turns to toggle
+    chassis.pid_drive_set(10_in, 70, false); 
+    chassis.pid_drive_set(5_in, 100, false); // Rams into toggle
+    c::delay(500);
+    chassis.pid_drive_set(-4_in, 70, false); 
+    c::delay(500);
+    chassis.pid_drive_set(6_in, 100, false); // Rams into toggle again
+}
 
 /**
  * Runs the user autonomous code. This function will be started in its own task
@@ -48,12 +133,12 @@ void competition_initialize() {
  * from where it left off.
  */
 void autonomous() {
- // chassis.reset_pid_targets(); // Resets PID targets to 0
- // chassis.reset_gyro(); // Reset gyro position to 0
- // chassis.reset_drive_sensor(); // Reset drive sensors to 0
- // chassis.set_drive_brake(MOTOR_BRAKE_HOLD); // Set motors to hold.  This helps autonomous consistency.
-  chassis.pid_turn_set(90_deg,80); 
-  chassis.pid_drive_set(12_in, 100, false); 
+  chassis.pid_targets_reset(); // Resets PID targets to 0
+  chassis.drive_imu_reset();                  // Reset gyro position to 0
+  chassis.drive_sensor_reset();               // Reset drive sensors to 0
+  chassis.odom_xyt_set(0_in, 0_in, 0_deg);    // Set the current position
+  rightAuton();
+  //skillsAuton();
 }
 /**
  * Simplifies printing tracker values to the brain screen
@@ -177,7 +262,7 @@ void opcontrol() {
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
 			intake.out(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      cascade.allUp(127);
+      cascade.cascadeUp(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
 			cascade.cascadeDown(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)){
@@ -185,7 +270,7 @@ void opcontrol() {
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
 			cascade.clawDown(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
-			cascade.cascadeUp(127);
+      cascade.allUp(127);
 		} else {
 			intake.in(0);
       cascade.cascadeUp(0);

@@ -19,7 +19,7 @@ ez::Drive chassis(
     {-ld1_p, -ld2_p, -ld3_p},     // Left Chassis Ports (negative port will reverse it!)
     {rd1_p, rd2_p, rd3_p},  // Right Chassis Ports (negative port will reverse it!)
 
-    inertial_p,      // IMU Port
+    inertial_p,      // IMU Port 
     3.25,  // Wheel Diameter 
     450);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
@@ -40,7 +40,6 @@ ez::tracking_wheel vert_tracker(vertical_p, 2, -2.2);   // This tracking wheel i
 void initialize() {
   // Print our branding over your terminal :D
   ez::ez_template_print();
-
   pros::delay(500);  // Stop the user from doing anything while legacy ports configure
 
   // Look at your horizontal tracking wheel and decide if it's in front of the midline of your robot or behind it
