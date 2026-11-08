@@ -32,10 +32,40 @@ void competition_initialize() {
   // . . .
 }
 void rightAuton() {
-    //chassis.pid_drive_set(3_in, 70, false);
-  // Spins intake to intake preload
-   // c::delay(1000);
-   
+
+  chassis.pid_drive_set(-15_in, 90, false);
+   c::delay(2000);
+   chassis.pid_drive_set(23_in, 127, false);
+   c::delay(1200);
+  chassis.pid_drive_set(-12_in, 70, false);
+   c::delay(700);
+  chassis.pid_drive_set(17_in, 127, false);
+  c::delay(900);
+  chassis.pid_drive_set(-12_in, 70, false);
+   c::delay(700);
+  chassis.pid_drive_set(17_in, 127, false);
+  c::delay(900);
+  chassis.pid_drive_set(-7_in, 90, false);
+/*
+    chassis.pid_drive_set(12.5_in, 70, false); // Moves forward to alliance goal
+    intake.in(0);
+    c::delay(900);
+    chassis.pid_turn_set(90_deg,80); // Turns to alliance goal
+    c::delay(500);
+    intake.in(127); 
+    c::delay(900);
+    chassis.pid_drive_set(-2.5_in, 70, false); 
+    cascade.clawUp(127);
+    c::delay(500); 
+    cascade.clawDown(0);
+    c::delay(2000); // Moves claw down for set amount of time
+    cascade.clawDown(0);
+    intake.out(127); // Outtake pin
+    */
+} 
+void skillsAuton() {
+  chassis.pid_drive_set(37_in, 70, false); 
+  /*
     chassis.pid_drive_set(12.5_in, 70, false); // Moves forward to alliance goal
     intake.in(0);
     c::delay(900);
@@ -51,50 +81,6 @@ void rightAuton() {
     cascade.clawDown(0);
     intake.out(127); // Outtake pin
     
-   /* c::delay(900);
-    chassis.pid_drive_set(-11_in, 70, false); 
-    c::delay(500);
-    chassis.pid_turn_set(90_deg,80); // Turns to toggle
-    chassis.pid_drive_set(10_in, 70, false); 
-    */
-    
-    /*
-    chassis.pid_drive_set(7_in, 70, false); 
-    c::delay(500);
-    chassis.pid_turn_set(180_deg,80);
-    c::delay(1500);
-    chassis.pid_drive_set(12_in, 500, false); // Rams into toggle
-    c::delay(2000);
-    chassis.pid_drive_set(-8_in, 70, false); 
-    c::delay(2000);
-    chassis.pid_drive_set(11_in, 127, false); // Rams into toggle again
-    ::delay(1500);
-    chassis.pid_drive_set(-3_in, 70, false); 
-    */
-}
-void skillsAuton() {
-  chassis.pid_drive_set(37_in, 70, false); 
-  /*
-    chassis.pid_drive_set(12.5_in, 70, false); // Moves forward to alliance goal
-    intake.in(0);
-    c::delay(900);
-    chassis.pid_turn_set(90_deg,80); // Turns to alliance goal
-    c::delay(500);
-    intake.in(127); 
-    c::delay(900);
-    chassis.pid_drive_set(-3_in, 70, false); 
-    cascade.clawUp(127);
-    c::delay(300); 
-    cascade.clawDown(0);
-    c::delay(2000); // Moves claw down for set amount of time
-    cascade.clawDown(0);
-    intake.out(127); // Outtake pin
-    c::delay(700); 
-    chassis.pid_drive_set(5_in, 70, false); 
-    c::delay(800); 
-    chassis.pid_turn_set(-90_deg,80);
-    c::delay(700); 
-    chassis.pid_drive_set(10_in, 70, false); 
     */
 }
 void leftAuton() {
@@ -138,6 +124,7 @@ void autonomous() {
   chassis.drive_sensor_reset();               // Reset drive sensors to 0
   chassis.odom_xyt_set(0_in, 0_in, 0_deg);    // Set the current position
   rightAuton();
+  //leftAuton();
   //skillsAuton();
 }
 /**
@@ -271,7 +258,12 @@ void opcontrol() {
 			cascade.clawDown(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
       cascade.allUp(127);
-		} else {
+		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)){
+      intake.out(60);
+		}else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
+      cascade.allUp(-127); 
+		}
+    else {
 			intake.in(0);
       cascade.cascadeUp(0);
       cascade.clawUp(0);

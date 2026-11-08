@@ -17,17 +17,17 @@ class Cascade{
 }
     inline void allUp(int voltage){
       ClawturnMtr.move(voltage);
-      CascadeMtr.move(voltage);
+      CascadeMtr.move(-1*voltage); // cascade mtr flipped
     }
     inline void allDown(int voltage){
       ClawturnMtr.move(-1*voltage);
-      CascadeMtr.move(-1*voltage);
-    }
-    inline void cascadeUp(int voltage){
       CascadeMtr.move(voltage);
     }
-    inline void cascadeDown(int voltage){
+    inline void cascadeUp(int voltage){
       CascadeMtr.move(-1*voltage);
+    }
+    inline void cascadeDown(int voltage){
+      CascadeMtr.move(voltage);
     }
     inline void clawDown(int voltage){
       ClawturnMtr.move(-1*voltage);
