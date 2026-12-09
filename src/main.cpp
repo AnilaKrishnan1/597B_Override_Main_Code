@@ -1,13 +1,13 @@
 #include "main.h"
 #include "drivetrain.hpp"
-#include "intake.hpp"
+#include "claw.hpp"
 #include "constants.hpp"
 #include "autons.hpp"
 #include "cascade.hpp"
 //#include "vex.h"
 //#include <pros/screen.hpp>
 using namespace pros;
-Intake intake;
+Claw claw;
 Cascade cascade;
 
 /**
@@ -84,17 +84,17 @@ void skillsAuton() {
     */
 }
 void leftAuton() {
-    intake.in(127); // Spins intake to intake preload
-    cascade.clawUp(127); 
+    //intake.in(127); // Spins intake to intake preload
+    //cascade.clawUp(127); 
     chassis.pid_drive_set(15_in, 70, false); // Moves forward to alliance goal
-    intake.in(0);
-    cascade.clawUp(0);
+    //intake.in(0);
+    //cascade.clawUp(0);
     c::delay(500);
     chassis.pid_turn_set(-90_deg,80); // Turns to alliance goal
-    cascade.clawDown(127);
+    //cascade.clawDown(127);
     c::delay(900); // Moves claw down for set amount of time
-    cascade.clawDown(0);
-    intake.out(127); // Outtake pin
+    //cascade.clawDown(0);
+    //intake.out(127); // Outtake pin
     c::delay(900);
     chassis.pid_drive_set(-11_in, 70, false); 
     c::delay(500);
@@ -245,28 +245,27 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
    	//intake
 		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-			intake.in(127);
+			claw.open(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
-			intake.out(127);
+			claw.close(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       cascade.cascadeUp(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
 			cascade.cascadeDown(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)){
-			cascade.clawUp(127);
+			
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
-			cascade.clawDown(127);
+			
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_X)){
-      cascade.allUp(127);
+      
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_A)){
-      intake.out(60);
+     
 		}else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
-      cascade.allUp(-127); 
+    
 		}
     else {
-			intake.in(0);
+			claw.open(0);
       cascade.cascadeUp(0);
-      cascade.clawUp(0);
 		}
 
 

@@ -15,20 +15,18 @@ namespace Constants {
     static constexpr unsigned char ld3_p = 19; //End left
 
     
-    //intake
-    static constexpr unsigned char intakeMtr = 4;
 
     //cascade
-    static constexpr unsigned char cascadeMtr = 5; //Cascade up and down motor
+    static constexpr unsigned char cascadeMtr1 = 5; //Cascade up and down motor
+    static constexpr unsigned char cascadeMtr2 = 5; //Cascade up and down motor
 
     //claw
-    static constexpr unsigned char clawIn = 5; //Claw motor to collect pins/cups
-    static constexpr unsigned char clawTurn = 5; //Claw motor to turn claw
+    static constexpr unsigned char clawMtr = 5; //Claw motor to collect pins/cups
 
     //sensors
     static constexpr unsigned char horizontal_p = 5;
-    static constexpr unsigned char vertical_p = 5;
     static constexpr unsigned char inertial_p = 5;
+    static constexpr unsigned char cascade_p = 5;
 
     //odom 
     constexpr double gear_ratio = ((double)36/48); 

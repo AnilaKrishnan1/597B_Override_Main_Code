@@ -9,30 +9,18 @@ using namespace Constants;
 class Cascade{
     public:
     //initialize motor
-    Motor CascadeMtr = Motor(cascadeMtr);
-    Motor ClawturnMtr = Motor(clawTurn);
+    Motor CascadeMtr1 = Motor(cascadeMtr1);
+    Motor CascadeMtr2 = Motor(cascadeMtr2);
     Cascade(){
-    CascadeMtr.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    ClawturnMtr.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    CascadeMtr1.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    CascadeMtr2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 }
-    inline void allUp(int voltage){
-      ClawturnMtr.move(voltage);
-      CascadeMtr.move(-1*voltage); // cascade mtr flipped
-    }
-    inline void allDown(int voltage){
-      ClawturnMtr.move(-1*voltage);
-      CascadeMtr.move(voltage);
-    }
     inline void cascadeUp(int voltage){
-      CascadeMtr.move(-1*voltage);
+      CascadeMtr1.move(-1*voltage);
+      CascadeMtr2.move(-1*voltage);
     }
     inline void cascadeDown(int voltage){
-      CascadeMtr.move(voltage);
-    }
-    inline void clawDown(int voltage){
-      ClawturnMtr.move(-1*voltage);
-    }
-    inline void clawUp(int voltage){
-      ClawturnMtr.move(voltage);
+      CascadeMtr1.move(voltage);
+      CascadeMtr2.move(voltage);
     }
 }; 
