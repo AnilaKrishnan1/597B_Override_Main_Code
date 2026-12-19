@@ -5,22 +5,22 @@
 using namespace pros;
 using namespace Constants;
 
-//two different motors: Clawin and intake
+//two different motors for the cascade
 class Cascade{
     public:
     //initialize motor
-    Motor CascadeMtr1 = Motor(cascadeMtr1);
-    Motor CascadeMtr2 = Motor(cascadeMtr2);
+    Motor CascadeRight = Motor(cascadeRight);
+    Motor CascadeLeft = Motor(cascadeLeft);
     Cascade(){
-    CascadeMtr1.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-    CascadeMtr2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    CascadeRight.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+    CascadeLeft.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 }
     inline void cascadeUp(int voltage){
-      CascadeMtr1.move(-1*voltage);
-      CascadeMtr2.move(-1*voltage);
+      CascadeRight.move(-1*voltage);
+      CascadeLeft.move(voltage);
     }
     inline void cascadeDown(int voltage){
-      CascadeMtr1.move(voltage);
-      CascadeMtr2.move(voltage);
+      CascadeRight.move(voltage);
+      CascadeLeft.move(-1*voltage);
     }
 }; 

@@ -180,7 +180,7 @@ void ez_screen_task() {
 pros::Task ezScreenTask(ez_screen_task);
 
 /**
- * Gives you some extras to run in your opcontrol:
+ * Gives  some extras to run in your opcontrol:
  * - run your autonomous routine in opcontrol by pressing DOWN and B
  *   - to prevent this from accidentally happening at a competition, this
  *     is only enabled when you're not connected to competition control.

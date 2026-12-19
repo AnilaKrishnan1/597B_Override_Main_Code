@@ -1,0 +1,56 @@
+-------General instructions----------
+* Any changes for driver control or autonomous code will be under the folder "src"
+* Any changes to what is DISPLAYED ON THE BRAIN is under project.pros file (the last file) --- you can change the slot number and the title here
+* Before uploading any program, you must SAVE the changes by Ctrl S (or Command S on Macbooks) on each file you made a change on
+* If you saved the changes properly, the file will turn yellow in VS code and have an M next to the change
+* Don't touch files outside of those under src and project.pros 
+
+------Uploading changed code---------
+1. Ctrl S (or Command S on macbooks) every file you changed (including project.pros if you are changing the slot)
+2. Open the pros extension on the left
+3. Make sure the programming cable is connected to either the brain or controller
+4. Press "Build & Upload" under quick actions
+5. It will say "Project uploaded successfully" on the laptop when it is done uploading (check the notifications tab in the very bottom right if you can't see this)
+
+------Changing motor ports-----------
+1. Open the constants.hpp under the src folder
+2. Read the green comments to determine which motor is which
+3. Change the number to whichever port it is
+4. To reverse a motor, make the port number negative (ex. if it is reversed and in port 14, make it -14)
+5. Make sure to Ctrl S the file when done
+
+------Changing/ Adding buttons on controller---------
+1. Open main.cpp under the src folder
+2. Scroll all the way down to the method "void opcontrol()"
+3. If you want to switch between tank and ardcade -> comment out the one currently used and uncomment out the one you want to use
+4. Add buttons by adding to the if statement 
+5. The parameter is the speed (from 0-127)
+6. Ctrl S the file when done
+
+
+
+*****************************   Troubleshooting   ********************************
+
+--------> Code does not seem to be acting differently each time uploaded?
+* Make sure you press Ctrl S for EVERY file that changed!!!
+* Check the slot number you are uploading to on the controller in project.pros (if you change this number, make sure you Ctrl S too!)
+
+--------> Not building?
+* Press view output to see which file and line has the error
+
+--------> Not uploading?
+1. Check the connection - programming cable, radio, if the controller is connected to brain, if the brain is on, if brain and controller are on Vexnet
+2. If all connection is right, check if PROS instillation on laptop is correct 
+        * Go to PROS extension on left side of the screen
+        * Under managee extensions, click Manage PROS
+        * Click verify PROS instillation
+        * If anything is not installed correctly, check if your laptop and VS Code are updated
+
+--------> Auton not running correctly?
+* Check if inertial and distance sensor are plugged in and in right ports
+
+
+
+
+
+

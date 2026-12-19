@@ -5,7 +5,7 @@
 using namespace pros;
 using namespace Constants;
 
-//two different motors: Clawin and intake
+//one claw motor
 class Claw{
     public:
     //initialize motor
