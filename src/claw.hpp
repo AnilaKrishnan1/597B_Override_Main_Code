@@ -4,11 +4,30 @@
 #include "Constants.hpp"
 using namespace pros;
 using namespace Constants;
+class Claw{
+   private:
+    adi::DigitalOut Holder = adi::DigitalOut(claw_p, false);
+    bool Holder_out = true;
+    public:
+    Claw(){}
+    void button(){
+    Holder_out=!Holder_out; 
+    Holder.set_value(Holder_out);
+    }
+    void open(){
+    Holder.set_value(false);
+    }
+    void close(){
+    Holder.set_value(true);
+    }
+};  
 
-//one claw motor
+/*
+// Motorized claw code
 class Claw{
     public:
     //initialize motor
+    //one claw motor
     Motor ClawMtr = Motor(clawMtr);
     Claw(){
     ClawMtr.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -22,4 +41,4 @@ class Claw{
 
 
 };  
-//hi there
+*/

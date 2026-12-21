@@ -237,7 +237,7 @@ void opcontrol() {
   while (true) {
     // Gives you some extras to make EZ-Template ezier
     ez_template_extras();
-
+    int clawET = 0;
     //chassis.opcontrol_tank();  // Tank control
     chassis.opcontrol_arcade_standard(ez::SPLIT);   // Standard split arcade
     // chassis.opcontrol_arcade_standard(ez::SINGLE);  // Standard single arcade
@@ -245,9 +245,9 @@ void opcontrol() {
     // chassis.opcontrol_arcade_flipped(ez::SINGLE);   // Flipped single arcade
    	//intake
 		if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-			claw.open(127);
+			claw.button(); clawET == millis();
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
-			claw.close(127);
+
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       cascade.cascadeUp(127);
 		} else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
@@ -264,7 +264,7 @@ void opcontrol() {
     
 		}
     else {
-			claw.open(0);
+			//claw.open(0);
       cascade.cascadeUp(0);
 		}
 

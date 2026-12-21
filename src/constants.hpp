@@ -21,7 +21,9 @@ namespace Constants {
     static constexpr unsigned char cascadeRight = 10; //Cascade up and down motor right
 
     //claw
-    static constexpr unsigned char clawMtr = 5; //Claw motor to collect pins/cups
+    //static constexpr unsigned char clawMtr = 5; //Claw motor to collect pins/cups
+    static constexpr unsigned char claw_p = 'A';
+
 
     //sensors
     static constexpr unsigned char vertical_p = 5; // Vertical tracking wheel
